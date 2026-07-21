@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElDuderino — An Abstract Profile</title>
+<meta name="description" content="An abstract profile, set in black lacquer, teal neon and pink cove light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SUITE 1984 — black lacquer, teal tube, pink cove
+   ============================================================ */
+:root{
+  --lacquer:      #07080b;   /* glossy black walls & floor */
+  --lacquer-2:    #0b0d11;   /* raised wall panel */
+  --ceiling:      #13151a;
+
+  --teal-core:    #ddfbfd;   /* hot centre of the tube, teal-tinted */
+  --teal:         #7deef2;   /* teal */
+  --teal-glow:    #2cd9de;
+
+  --pink-core:    #ffd2ec;
+  --pink:         #ff3daf;
+  --pink-glow:    #e0148c;
+
+  --rose:         #e0648f;   /* mosaic panel tones */
+  --rose-dust:    #d9a4b2;
+  --bone:         #eae5df;
+  --grey:         #82868d;
+  --charcoal:     #33363c;
+
+  --amber:        #ffab52;   /* the bulb strip under the drinks table */
+  --amber-core:   #ffe3bd;
+
+  --ink:          #e9e7e2;   /* body text, warm off-white */
+  --ink-dim:      #9a9aa2;
+
+  --display: 'Poiret One', cursive;
+  --body:    'Josefin Sans', sans-serif;
+
+  --w: min(1120px, calc(100% - 3rem));
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background: var(--lacquer);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  letter-spacing: .01em;
+  overflow-x: hidden;
+}
+
+/* filmic grain over everything, very faint */
+body::after{
+  content:"";
+  position: fixed; inset: 0;
+  pointer-events:none;
+  z-index: 60;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection{ background: var(--pink); color: var(--lacquer); }
+
+a{ color: inherit; }
+:focus-visible{ outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 2px; }
+
+img{ max-width:100%; display:block; }
+
+.wrap{ width: var(--w); margin-inline: auto; }
+
+/* ============================================================
+   TYPE
+   ============================================================ */
+h1,h2,h3{ font-family: var(--display); font-weight: 400; line-height: 1.05; color: #fdfcf9; }
+
+.eyebrow{
+  font-family: var(--body);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--pink);
+  text-shadow: 0 0 12px rgba(224,20,140,.55);
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position: absolute; top:0; left:0; right:0;
+  z-index: 30;
+  display:flex; align-items:center; justify-content:space-between;
+  width: var(--w); margin-inline:auto;
+  padding-top: 148px; /* the wall below the cove light */
+}
+.monogram{
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: .18em;
+  text-decoration: none;
+  color:#fdfcf9;
+  padding: .1rem .55rem .05rem;
+  border: 1px solid rgba(143,247,255,.35);
+  box-shadow: 0 0 14px rgba(47,216,230,.18), inset 0 0 14px rgba(47,216,230,.08);
+}
+.nav ul{ list-style:none; display:flex; gap: 2.4rem; }
+.nav ul a{
+  font-size:.72rem; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+  text-decoration:none; color: var(--ink-dim);
+  transition: color .25s, text-shadow .25s;
+}
+.nav ul a:hover{ color: var(--teal); text-shadow: 0 0 10px rgba(47,216,230,.8); }
+
+/* ============================================================
+   HERO — the room
+   ============================================================ */
+.hero{
+  position: relative;
+  min-height: 100svh;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+  /* black wall rising to a faintly lit ceiling */
+  background:
+    radial-gradient(120% 55% at 50% -12%, #1c1e24 0%, rgba(19,21,26,.65) 34%, transparent 62%),
+    var(--lacquer);
+}
+
+/* — pink cove line stepping across the ceiling — */
+.cove{
+  position:absolute; top:0; left:0; width:100%; height:130px;
+  z-index: 2; pointer-events:none;
+}
+.cove path{ fill:none; stroke-linejoin: miter; }
+.cove .halo{ stroke: var(--pink-glow); stroke-width:9; opacity:.55; filter: blur(7px); }
+.cove .tube{ stroke: var(--pink); stroke-width:2.4; filter: drop-shadow(0 0 5px var(--pink-glow)); }
+.cove .hot { stroke: var(--pink-core); stroke-width:1; opacity:.9; }
+
+.cove .draw{
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: cove-draw 2.4s cubic-bezier(.6,.05,.3,1) .35s forwards;
+}
+@keyframes cove-draw{ to{ stroke-dashoffset: 0; } }
+
+/* — hero body — */
+.hero-grid{
+  position:relative; z-index:5;
+  width: var(--w); margin-inline:auto;
+  flex:1;
+  display:grid;
+  grid-template-columns: minmax(0,7fr) minmax(0,5fr);
+  align-items:center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: clamp(13rem, 22vh, 16rem);
+  padding-bottom: clamp(11rem, 24vh, 15rem);
+}
+
+.hero-copy .eyebrow{ display:block; margin-bottom: 2rem; }
+
+.hero h1{
+  font-size: clamp(2.7rem, 6.4vw, 5.2rem);
+  letter-spacing: .08em;
+  margin-bottom: 1.4rem;
+  text-shadow: 0 0 38px rgba(47,216,230,.16);
+}
+.hero h1 .thin-rule{
+  display:block;
+  height:2px; width: 5.5rem; margin-top: 1.6rem;
+  background: linear-gradient(90deg, var(--teal-core), var(--teal) 55%, transparent);
+  box-shadow: 0 0 8px var(--teal-glow), 0 0 22px rgba(47,216,230,.6);
+}
+.hero .role{
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 1.1rem;
+}
+.hero .lede{
+  max-width: 42ch;
+  color: var(--ink-dim);
+}
+
+/* the dried arrangement — wiry branches in an urn, far left of the room */
+.plant{
+  position:absolute;
+  left: clamp(.5rem, 2vw, 2.5rem);
+  bottom: 112px;             /* base sits on the floor line, behind the pit tubes */
+  height: min(34vh, 300px);
+  width:auto;
+  z-index: 3;
+  pointer-events:none;
+  opacity: 0;
+  animation: plant-in 1.8s ease 1.6s forwards;
+}
+@keyframes plant-in{ to{ opacity:.55 } }
+
+/* etched suite plate, rotated on the left edge */
+.suite-plate{
+  position:absolute; z-index:6;
+  left: .8rem; top: 50%;
+  transform: rotate(180deg);
+  writing-mode: vertical-rl;
+  font-size:.62rem; font-weight:600; letter-spacing:.5em; text-transform:uppercase;
+  color: rgba(154,154,162,.5);
+}
+
+/* ============================================================
+   THE ABSTRACT PORTRAIT — staggered panel mosaic
+   ============================================================ */
+.mosaic{
+  display:flex;
+  align-items:flex-start;
+}
+.mosaic .col{
+  flex:1;
+  display:flex; flex-direction:column;
+  position:relative;
+}
+/* panels lap over their neighbours, centre columns on top */
+.mosaic .col + .col{ margin-left: clamp(-1.1rem, -1.4vw, -.55rem); }
+.mosaic .col:nth-child(1){ z-index:1 }
+.mosaic .col:nth-child(2){ z-index:3 }
+.mosaic .col:nth-child(3){ z-index:5 }
+.mosaic .col:nth-child(4){ z-index:4 }
+.mosaic .col:nth-child(5){ z-index:2 }
+.mosaic .panel + .panel{ margin-top: clamp(-1.5rem, -2vw, -.9rem); }
+/* cascade: alternating vertical drops, like the gallery wall */
+.mosaic .col:nth-child(1){ padding-top: 3.2rem; }
+.mosaic .col:nth-child(2){ padding-top: .6rem;  }
+.mosaic .col:nth-child(3){ padding-top: 4.4rem; }
+.mosaic .col:nth-child(4){ padding-top: 1.6rem; }
+.mosaic .col:nth-child(5){ padding-top: 5.2rem; }
+
+.panel{
+  width:100%;
+  position:relative;
+  background: var(--charcoal);
+  /* soft sheen, like satin canvas under gallery light */
+  background-image: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,0) 45%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  opacity:0;
+  transform: translateY(14px);
+  animation: panel-in .9s cubic-bezier(.2,.7,.2,1) forwards;
+}
+@keyframes panel-in{ to{ opacity:1; transform:none; } }
+
+.p-rose    { background-color: var(--rose); }
+.p-dust    { background-color: var(--rose-dust); }
+.p-bone    { background-color: var(--bone); }
+.p-grey    { background-color: var(--grey); }
+.p-charcoal{ background-color: var(--charcoal); }
+
+.p-tall { aspect-ratio: 1 / 2.6; }
+.p-mid  { aspect-ratio: 1 / 1.7; }
+.p-short{ aspect-ratio: 1 / 1; }
+
+/* — the portrait is adrift: slow float, disturbed by the cursor — */
+.mosaic .panel{
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), -12px 16px 28px rgba(0,0,0,.5);
+  animation:
+    panel-in .9s cubic-bezier(.2,.7,.2,1) forwards,
+    drift 7s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  from{ transform: translateY(-4px) }
+  to  { transform: translateY(6px) }
+}
+/* desynchronise the water */
+.mosaic .col:nth-child(even) .panel{ animation-direction: normal, alternate-reverse; }
+.mosaic .col:nth-child(1) .panel:nth-child(2){ animation-duration: .9s, 8.6s; }
+.mosaic .col:nth-child(2) .panel:nth-child(1){ animation-duration: .9s, 6.1s; }
+.mosaic .col:nth-child(3) .panel:nth-child(1){ animation-duration: .9s, 9.2s; }
+.mosaic .col:nth-child(3) .panel:nth-child(2){ animation-duration: .9s, 5.8s; }
+.mosaic .col:nth-child(4) .panel:nth-child(2){ animation-duration: .9s, 7.9s; }
+.mosaic .col:nth-child(5) .panel:nth-child(1){ animation-duration: .9s, 6.6s; }
+
+/* stagger the reveal, roughly centre-out */
+.mosaic .col:nth-child(3) .panel{ animation-delay:.55s; }
+.mosaic .col:nth-child(2) .panel{ animation-delay:.75s; }
+.mosaic .col:nth-child(4) .panel{ animation-delay:.85s; }
+.mosaic .col:nth-child(1) .panel{ animation-delay:1.05s; }
+.mosaic .col:nth-child(5) .panel{ animation-delay:1.15s; }
+
+.portrait{ position:relative; }
+.portrait figcaption{
+  margin-top: 1.4rem;
+  text-align:right;
+  font-size:.68rem; font-weight:600;
+  letter-spacing:.4em; text-transform:uppercase;
+  color: var(--ink-dim);
+}
+
+/* ============================================================
+   THE PIT — layered teal tubes sunk into a mirror floor
+   ============================================================ */
+.pit{
+  position:absolute; left:0; right:0; bottom:0;
+  z-index: 4;
+  pointer-events:none;
+}
+.tubes{
+  position:relative;
+  height: clamp(84px, 12vh, 122px);
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding-block: 6px;
+}
+.tube-row{
+  height: 4.5px; border-radius: 4px;
+  background: linear-gradient(90deg, transparent 0%, var(--teal-core) 7%, var(--teal-core) 93%, transparent 100%);
+  box-shadow:
+    0 0 8px  var(--teal),
+    0 0 24px var(--teal-glow),
+    0 0 60px rgba(44,217,222,.55);
+  opacity:0;
+  animation: tube-on 1.5s steps(1,end) forwards;
+}
+/* stepped widths & offsets: glass ledges descending into the pit */
+.tube-row:nth-child(1){ width: 88%; margin-left: 7%;  animation-delay:.15s; }
+.tube-row:nth-child(2){ width: 96%; margin-left: 1%;  animation-delay:.45s; }
+.tube-row:nth-child(3){ width: 78%; margin-left: 14%; animation-delay:.30s; }
+.tube-row:nth-child(4){ width: 99%; margin-left: 0;   animation-delay:.65s; }
+.tube-row:nth-child(5){ width: 90%; margin-left: 4%;  animation-delay:.85s; }
+
+/* two skewed tubes, the criss-cross in the glass */
+.tube-x{
+  position:absolute; height:4.5px; border-radius:4px;
+  background: linear-gradient(90deg, transparent, var(--teal-core) 12%, var(--teal-core) 88%, transparent);
+  box-shadow: 0 0 8px var(--teal), 0 0 24px var(--teal-glow), 0 0 60px rgba(44,217,222,.5);
+  opacity:0; animation: tube-on 1.5s steps(1,end) forwards;
+}
+.tube-x.a{ width: 44%; left: 6%;  top: 38%; transform: rotate(3.2deg);  animation-delay:1s; }
+.tube-x.b{ width: 38%; right: 8%; top: 58%; transform: rotate(-2.6deg); animation-delay:1.2s; }
+
+@keyframes tube-on{
+  0%{ opacity:0 } 12%{ opacity:1 } 18%{ opacity:.25 }
+  26%{ opacity:1 } 34%{ opacity:.4 } 44%{ opacity:1 } 100%{ opacity:1 }
+}
+
+/* the mirror: same tubes, flipped, sinking into black gloss */
+.floor{
+  position:relative;
+  transform: scaleY(-1);
+  filter: blur(2.5px) saturate(1.2);
+  opacity:.5;
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.85), transparent 78%);
+          mask-image: linear-gradient(to top, rgba(0,0,0,.85), transparent 78%);
+}
+.pit::after{ /* faint teal wash pooling on the floor */
+  content:"";
+  position:absolute; left:0; right:0; bottom:0;
+  height: 46%;
+  background: radial-gradient(60% 100% at 50% 100%, rgba(47,216,230,.10), transparent 70%);
+}
+
+/* ============================================================
+   AMBER BULB STRIP — divider borrowed from under the drinks table
+   ============================================================ */
+.bulbs{
+  display:flex; justify-content:center; gap: 1.15rem;
+  padding-block: 4.5rem 0;
+}
+.bulbs i{
+  width:5px; height:5px; border-radius:50%;
+  background: radial-gradient(circle at 40% 35%, var(--amber-core), var(--amber) 60%);
+  box-shadow: 0 0 6px var(--amber), 0 0 16px rgba(255,171,82,.55);
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section{ padding-block: clamp(4.5rem, 10vh, 7.5rem); position:relative; }
+
+.section-head{ margin-bottom: 3.2rem; }
+.section-head .eyebrow{ display:block; margin-bottom: 1.1rem; }
+.section-head h2{
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  letter-spacing: .12em;
+}
+
+/* — about: the conversation pit — */
+.about-grid{
+  display:grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+.about-copy p + p{ margin-top: 1.3em; }
+.about-copy .accent{ color: var(--teal); text-shadow: 0 0 12px rgba(47,216,230,.5); }
+
+.ledger{
+  border-top: 1px solid rgba(233,231,226,.14);
+  font-size: .92rem;
+}
+.ledger div{
+  display:flex; justify-content:space-between; gap:1rem;
+  padding-block: .95rem;
+  border-bottom: 1px solid rgba(233,231,226,.14);
+}
+.ledger dt{
+  font-size:.66rem; font-weight:600; letter-spacing:.32em; text-transform:uppercase;
+  color: var(--ink-dim);
+  padding-top:.2rem;
+}
+.ledger dd{ text-align:right; color: var(--ink); }
+
+/* — work: the gallery wall — */
+#work{
+  background:
+    linear-gradient(180deg, transparent, rgba(19,21,26,.5) 18%, rgba(19,21,26,.5) 82%, transparent),
+    var(--lacquer);
+}
+.cards{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 1.6rem;
+}
+.card{
+  position:relative;
+  display:block;
+  text-decoration:none;
+  background: linear-gradient(170deg, var(--lacquer-2), #0e1015 70%);
+  border: 1px solid rgba(233,231,226,.09);
+  padding: 1.5rem 1.5rem 1.7rem;
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+.card::after{ /* neon underlight on the lacquer shelf */
+  content:"";
+  position:absolute; left:8%; right:8%; bottom:-1px; height:2px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  box-shadow: 0 0 10px var(--teal-glow), 0 0 26px rgba(47,216,230,.55);
+  opacity:0; transition: opacity .3s;
+}
+.card:hover, .card:focus-visible{
+  border-color: rgba(143,247,255,.4);
+  box-shadow: 0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(47,216,230,.10);
+  transform: translateY(-4px);
+}
+.card:hover::after, .card:focus-visible::after{ opacity:1; }
+
+/* each card wears a small mosaic of its own */
+.swatch{
+  display:flex; gap:5px; align-items:flex-start;
+  height: 96px; margin-bottom: 1.5rem;
+}
+.swatch span{ flex:1; }
+.swatch .s1{ height:58%; margin-top:14%; }
+.swatch .s2{ height:82%; }
+.swatch .s3{ height:64%; margin-top:22%; }
+.swatch .s4{ height:76%; margin-top:8%; }
+
+.card h3{ font-size: 1.55rem; letter-spacing:.1em; margin-bottom:.7rem; }
+.card p{ font-size:.95rem; color: var(--ink-dim); margin-bottom: 1.3rem; }
+.card .tags{
+  display:flex; gap:1.2rem;
+  font-size:.62rem; font-weight:600; letter-spacing:.3em; text-transform:uppercase;
+  color: var(--rose-dust);
+}
+
+/* — contact: the sign in the window — */
+#contact{ text-align:center; padding-bottom: 2rem; }
+#contact .eyebrow{ display:block; margin-bottom: 2.4rem; }
+.neon-sign{
+  display:inline-block;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 5.4vw, 3.6rem);
+  letter-spacing:.12em;
+  text-decoration:none;
+  color: var(--pink-core);
+  text-shadow:
+    0 0 6px  var(--pink),
+    0 0 20px var(--pink),
+    0 0 52px var(--pink-glow),
+    0 0 96px rgba(224,20,140,.5);
+  animation: sign-breathe 9s ease-in-out 3s infinite;
+  transition: color .3s;
+}
+.neon-sign:hover{ color:#fff; }
+@keyframes sign-breathe{
+  0%,100%{ opacity:1 }
+  91%{ opacity:1 } 92%{ opacity:.55 } 93%{ opacity:1 } 94.5%{ opacity:.75 } 96%{ opacity:1 }
+}
+#contact .aside{
+  margin-top: 2.2rem;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+/* footer */
+footer{
+  padding: 4rem 0 2.4rem;
+}
+footer .rule{
+  height:2px; width: min(320px, 60%); margin: 0 auto 1.6rem;
+  background: linear-gradient(90deg, transparent, var(--teal-core), transparent);
+  box-shadow: 0 0 8px var(--teal-glow), 0 0 22px rgba(47,216,230,.5);
+}
+footer p{
+  text-align:center;
+  font-size:.66rem; font-weight:600; letter-spacing:.4em; text-transform:uppercase;
+  color: rgba(154,154,162,.55);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px){
+  .hero-grid{
+    grid-template-columns: 1fr;
+    gap: 3.4rem;
+    padding-top: 15rem;
+    align-content: start;
+  }
+  .portrait{ max-width: 420px; }
+  .suite-plate{ display:none; }
+  .plant{ display:none; }
+  .about-grid{ grid-template-columns: 1fr; }
+  .cards{ grid-template-columns: 1fr; max-width: 460px; margin-inline:auto; }
+}
+@media (max-width: 560px){
+  .nav ul{ gap: 1.3rem; }
+  .nav ul a{ letter-spacing:.22em; }
+  .bulbs{ gap:.8rem; }
+  .bulbs i:nth-child(n+13){ display:none; }
+}
+
+/* ============================================================
+   REDUCED MOTION — the room is already lit
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .cove .draw{ animation:none; stroke-dashoffset:0; }
+  .tube-row, .tube-x, .panel{ animation:none; opacity:1; transform:none; }
+  .plant{ animation:none; opacity:.55; }
+  .neon-sign{ animation:none; }
+  .card, .card:hover{ transition:none; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav class="nav" aria-label="Main">
+  <a class="monogram" href="#top" aria-label="ElDuderino — home">ED</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HERO — THE ROOM ══════════════ -->
+<header class="hero" id="top">
+
+  <!-- pink cove light stepping across the ceiling -->
+  <svg class="cove" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+    <path class="halo"      d="M-20 78 H210 V26 H492 V92 H818 V40 H1148 V70 H1460" pathLength="1000"/>
+    <path class="tube draw" d="M-20 78 H210 V26 H492 V92 H818 V40 H1148 V70 H1460" pathLength="1000"/>
+    <path class="hot draw"  d="M-20 78 H210 V26 H492 V92 H818 V40 H1148 V70 H1460" pathLength="1000"/>
+  </svg>
+
+  <span class="suite-plate" aria-hidden="true">Suite 1984 · Lacquer &amp; Glass</span>
+
+  <!-- the dried arrangement: curly willow in an urn, lit faintly from the cove -->
+  <svg class="plant" viewBox="0 0 220 380" aria-hidden="true">
+    <defs>
+      <linearGradient id="branchlight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0"   stop-color="#a26480"/>
+        <stop offset=".45" stop-color="#5d6068"/>
+        <stop offset="1"   stop-color="#3f4248"/>
+      </linearGradient>
+      <linearGradient id="urn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#767169"/>
+        <stop offset="1" stop-color="#33312e"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#branchlight)" stroke-linecap="round">
+      <path stroke-width="2"   d="M108 296 C104 240 96 190 78 150 C64 118 40 108 44 86 C47 68 68 70 64 88 C61 100 48 100 46 92"/>
+      <path stroke-width="2"   d="M112 296 C114 236 122 180 138 140 C150 110 176 100 172 78 C169 60 148 64 152 80 C155 92 168 92 170 84"/>
+      <path stroke-width="1.7" d="M104 298 C98 250 74 210 52 186 C36 168 18 168 16 152"/>
+      <path stroke-width="1.7" d="M116 298 C124 244 146 208 168 184 C184 166 200 168 202 152"/>
+      <path stroke-width="1.8" d="M110 294 C110 230 104 160 96 110 C92 84 76 72 62 76"/>
+      <path stroke-width="1.8" d="M114 294 C116 226 124 150 134 100 C138 76 158 66 170 72"/>
+      <path stroke-width="1.5" d="M106 296 C102 260 92 230 86 210"/>
+      <path stroke-width="1.3" d="M96 110 C90 96 76 96 78 84 C80 74 92 76 90 86"/>
+      <path stroke-width="1.3" d="M134 100 C140 86 154 88 152 76 C150 66 138 70 140 80"/>
+    </g>
+    <!-- the urn -->
+    <path fill="url(#urn)" d="M76 294 Q110 303 144 294 L137 330 Q110 342 83 330 Z"/>
+    <path fill="none" stroke="#a49f97" stroke-width="1" opacity=".45" d="M76 294 Q110 303 144 294"/>
+    <!-- mirrored pedestal, edge catching the room's teal -->
+    <rect x="86" y="338" width="48" height="42" fill="#141519"/>
+    <path stroke="var(--teal-glow)" stroke-width="1" opacity=".38" d="M86 338 H134"/>
+  </svg>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">An abstract profile</span>
+      <h1>ElDuderino<span class="thin-rule" aria-hidden="true"></span></h1>
+      <p class="role">Builder of quiet systems and loud rooms.</p>
+      <p class="lede">No headshot, no résumé. A profile in the abstract — laid out in
+      black lacquer, lit by two colours of neon, and arranged the way a good
+      room is: everything placed, nothing explained.</p>
+    </div>
+
+    <!-- the portrait: a staggered panel mosaic, in place of a face -->
+    <figure class="portrait">
+      <div class="mosaic" role="img" aria-label="Abstract portrait: a cascade of staggered rectangular panels in pink, rose, bone, grey and charcoal">
+        <div class="col">
+          <span class="panel p-charcoal p-mid"></span>
+          <span class="panel p-grey p-short"></span>
+        </div>
+        <div class="col">
+          <span class="panel p-grey p-short"></span>
+          <span class="panel p-rose p-tall"></span>
+        </div>
+        <div class="col">
+          <span class="panel p-bone p-tall"></span>
+          <span class="panel p-rose p-short"></span>
+        </div>
+        <div class="col">
+          <span class="panel p-rose p-mid"></span>
+          <span class="panel p-dust p-mid"></span>
+        </div>
+        <div class="col">
+          <span class="panel p-charcoal p-short"></span>
+          <span class="panel p-grey p-mid"></span>
+        </div>
+      </div>
+      <figcaption>Self-portrait, № 1 — acrylic on panel</figcaption>
+    </figure>
+  </div>
+
+  <!-- the sunken pit: layered teal tubes, mirrored in the floor -->
+  <div class="pit" aria-hidden="true">
+    <div class="tubes">
+      <i class="tube-row"></i>
+      <i class="tube-row"></i>
+      <i class="tube-row"></i>
+      <i class="tube-row"></i>
+      <i class="tube-row"></i>
+      <i class="tube-x a"></i>
+      <i class="tube-x b"></i>
+    </div>
+    <div class="tubes floor">
+      <i class="tube-row"></i>
+      <i class="tube-row"></i>
+      <i class="tube-row"></i>
+      <i class="tube-row"></i>
+      <i class="tube-row"></i>
+      <i class="tube-x a"></i>
+      <i class="tube-x b"></i>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ ABOUT — THE CONVERSATION PIT ══════════════ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Step down into the pit</span>
+      <h2>About</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>I make things that sit at the seam between hardware and software —
+        instruments that listen to rooms, and interfaces that make the listening
+        legible. The work is mostly invisible when it's done well, which suits me.</p>
+
+        <p>This site is the opposite of that: entirely visible, deliberately so.
+        It's a study in a particular kind of room — <span class="accent">glass ledges lit
+        from within</span>, cove light tracing the ceiling, a gallery wall that says
+        everything and nothing. A profile as interior design.</p>
+
+        <p>What follows is arranged like the room itself: a few pieces on the wall,
+        a bar in the corner, and the light doing most of the talking.</p>
+      </div>
+
+      <dl class="ledger">
+        <div><dt>Trade</dt><dd>Engineer &amp; builder</dd></div>
+        <div><dt>Habitat</dt><dd>Where sensors meet software</dd></div>
+        <div><dt>Hours</dt><dd>After the sun, mostly</dd></div>
+        <div><dt>Palette</dt><dd>Two neons, one lacquer</dd></div>
+        <div><dt>Drink cart</dt><dd>Always stocked</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WORK — THE GALLERY WALL ══════════════ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Hung on the gallery wall</span>
+      <h2>Selected Work</h2>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="#contact">
+        <div class="swatch" aria-hidden="true">
+          <span class="panel s1 p-charcoal"></span>
+          <span class="panel s2 p-rose"></span>
+          <span class="panel s3 p-bone"></span>
+          <span class="panel s4 p-grey"></span>
+        </div>
+        <h3>Signal Garden</h3>
+        <p>A field of small, patient instruments that sense the air and report
+        back in whispers. Firmware, radios, and a lot of waiting.</p>
+        <div class="tags"><span>Hardware</span><span>Firmware</span></div>
+      </a>
+
+      <a class="card" href="#contact">
+        <div class="swatch" aria-hidden="true">
+          <span class="panel s1 p-grey"></span>
+          <span class="panel s2 p-bone"></span>
+          <span class="panel s3 p-rose"></span>
+          <span class="panel s4 p-charcoal"></span>
+        </div>
+        <h3>Ledger of Air</h3>
+        <p>The platform the instruments talk to — a long, honest record of what
+        the air was doing when nobody was looking.</p>
+        <div class="tags"><span>Data</span><span>Platform</span></div>
+      </a>
+
+      <a class="card" href="#contact">
+        <div class="swatch" aria-hidden="true">
+          <span class="panel s1 p-rose"></span>
+          <span class="panel s2 p-charcoal"></span>
+          <span class="panel s3 p-grey"></span>
+          <span class="panel s4 p-dust"></span>
+        </div>
+        <h3>Afterhours</h3>
+        <p>Experiments that only happen once the real work is done. Generative
+        rooms, light studies, things built to be looked at.</p>
+        <div class="tags"><span>Web</span><span>Studies</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- amber bulb strip, borrowed from under the drinks table -->
+<div class="wrap bulbs" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+
+<!-- ══════════════ CONTACT — THE SIGN IN THE WINDOW ══════════════ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">The bar is open</span>
+    <a class="neon-sign" href="mailto:danp@aretas.ca">danp@aretas.ca</a>
+    <p class="aside">Come by after dark. The good light doesn't start until then.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="rule" aria-hidden="true"></div>
+  <p>Lit by neon · Laid in lacquer · MMXXVI</p>
+</footer>
+
+</body>
+</html>
